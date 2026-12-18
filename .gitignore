@@ -1,0 +1,5 @@
+.codex/
+.env*
+node_modules/
+*.zip
+*.bundle
