@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Daywatch · Service overview</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f7f9;
+      color: #182639;
+      font:
+        14px/1.5 system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    header {
+      background: #122437;
+      color: white;
+    }
+    nav,
+    main {
+      width: min(1120px, 94%);
+      margin: auto;
+    }
+    nav,
+    .row,
+    section,
+    form {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav {
+      height: 62px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+    }
+    nav span {
+      margin-left: auto;
+      color: #b7d3db;
+      font: 13px system-ui;
+      letter-spacing: 0;
+    }
+    .row {
+      justify-content: space-between;
+    }
+    main {
+      padding: 28px 0;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 28px;
+      letter-spacing: -1px;
+    }
+    h2 {
+      font-size: 17px;
+      letter-spacing: -0.35px;
+    }
+    input,
+    button,
+    select {
+      font: inherit;
+      background: white;
+      color: inherit;
+      border: 1px solid #d4dce4;
+      border-radius: 7px;
+      padding: 8px 11px;
+      min-height: 39px;
+    }
+    button,
+    select,
+    summary {
+      cursor: pointer;
+    }
+    button:hover,
+    button.active {
+      background: #e3f5f1;
+      color: #00695f;
+      border-color: #a6dcd2;
+    }
+    label,
+    small,
+    details,
+    th,
+    p {
+      font-size: 13px;
+      color: #59697c;
+    }
+    label {
+      display: grid;
+      gap: 4px;
+    }
+    form {
+      align-items: end;
+      gap: 8px;
+    }
+    article,
+    section,
+    aside {
+      border: 1px solid #dfe5eb;
+      border-radius: 12px;
+      margin-top: 16px;
+      background: white;
+      padding: 18px 22px;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 21px 0;
+      gap: 0;
+    }
+    section div {
+      padding: 0 24px;
+    }
+    section div + div {
+      border-left: 1px solid #e1e6eb;
+    }
+    strong {
+      display: block;
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+    aside {
+      background: #fff6e9;
+      border-color: #f4d5a5;
+      color: #843f10;
+      padding: 13px 20px;
+    }
+    aside button {
+      border: none;
+      background: none;
+      color: inherit;
+      text-decoration: underline;
+      padding: 0;
+      min-height: 0;
+    }
+    #chart {
+      display: block;
+      width: 100%;
+      height: 210px;
+      margin-top: 12px;
+      overflow: visible;
+    }
+    #readout {
+      text-align: center;
+      height: 22px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      white-space: nowrap;
+    }
+    th,
+    td {
+      padding: 12px 9px;
+      border-bottom: 1px solid #edf0f4;
+    }
+    th:first-child,
+    td:first-child {
+      text-align: left;
+    }
+    td button {
+      padding: 0;
+      border: 0;
+      min-height: 0;
+      font-weight: 600;
+    }
+    .scroll {
+      overflow: auto;
+      margin-top: 12px;
+    }
+    .bad {
+      color: #ae460f;
+      font-weight: 600;
+    }
+    details {
+      margin: 18px 2px;
+    }
+    #error {
+      color: #a43a13;
+    }
+    @media (max-width: 700px) {
+      section div {
+        padding: 0 7px;
+      }
+      strong {
+        font-size: clamp(15px, 4.3vw, 25px);
+      }
+      small {
+        font-size: 11px;
+      }
+      article {
+        padding: 14px;
+      }
+      input,
+      select {
+        padding: 6px;
+        font-size: 13px;
+      }
+      main {
+        padding-top: 16px;
+      }
+      form {
+        gap: 5px;
+      }
+      section {
+        padding: 14px 0;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#56e1c6" />
+        <path
+          d="M4 17h6l4-10 5 18 4-10h5"
+          fill="none"
+          stroke="#122437"
+          stroke-width="2.6"
+          stroke-linejoin="round"
+        /></svg
+      >Daywatch<span id="source"></span>
+    </nav>
+  </header>
+  <main>
+    <div class="row">
+      <div>
+        <h1>Service overview</h1>
+        <p id="coverage">Loading usage…</p>
+      </div>
+      <form onsubmit="return false">
+        <label
+          >Service<select id="service">
+            <option value="">All services</option>
+          </select></label
+        >
+        <label>From<input type="date" id="from" /></label
+        ><label>Through<input type="date" id="to" /></label>
+        <button type="button" id="reset">Reset</button>
+      </form>
+    </div>
+    <p role="alert" id="error"></p>
+    <div id="report" hidden>
+      <aside id="alert" hidden></aside>
+      <section id="metrics"></section>
+      <article>
+        <div class="row">
+          <h2>Daily trend</h2>
+          <div>
+            <button id="rate">Error rate</button>
+            <button id="requests">Requests</button>
+          </div>
+        </div>
+        <svg id="chart" role="img" aria-label="Daily trend"></svg>
+        <p id="readout"></p>
+      </article>
+      <article>
+        <div class="row">
+          <h2>Services by failed requests</h2>
+          <input
+            type="search"
+            id="search"
+            aria-label="Search service table"
+            placeholder="Search services"
+          />
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Service</th>
+                <th>Requests</th>
+                <th>Failed</th>
+                <th>Error rate</th>
+                <th>Rate change</th>
+                <th>Days reported</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="note"></p>
+      </article>
+    </div>
+    <details>
+      <summary id="quality"></summary>
+      <p>
+        Counts use the first valid record per service and UTC day. Names are
+        trimmed and case-normalized. Conflicting later counts are excluded
+        without guessing their service. Missing days are excluded. Error rate is
+        total failed requests divided by total requests.
+      </p>
+    </details>
+  </main>
+  <script type="module">
+    import { totals } from "./usage.js";
+    const $ = (id) => document.getElementById(id);
+    const fmt = (n) => n.toLocaleString("en-US"),
+      pct = (n) => (n == null ? "—" : n.toFixed(2) + "%");
+    const short = (d) =>
+      new Date(d).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC",
+      });
+    const day = 86400000;
+    let mode = "rate",
+      points = [];
+    function chart() {
+      const svg = $("chart"),
+        width = svg.clientWidth - 76;
+      if (width <= 0 || !points.length) return;
+      const values = points.map((p) => p[mode]),
+        top = Math.max(1, ...values) * 1.1;
+      const x = (i) =>
+        52 + (points.length === 1 ? 0.5 : i / (points.length - 1)) * width;
+      const y = (v) => 178 - (163 * v) / top;
+      const label = (v) =>
+        mode === "rate"
+          ? pct(v)
+          : Intl.NumberFormat("en", {
+              notation: "compact",
+              maximumFractionDigits: 2,
+            }).format(v);
+      let html = "";
+      for (let i = 0; i <= 4; i++) {
+        const v = (top * i) / 4;
+        html +=
+          '<path stroke="#e6ebef" d="M52 ' +
+          y(v) +
+          "h" +
+          width +
+          '"/><text x="44" y="' +
+          (y(v) + 4) +
+          '" text-anchor="end">' +
+          label(v) +
+          "</text>";
+      }
+      for (const [i, v] of values.entries()) {
+        const a = x(i),
+          b = y(v);
+        if (
+          i === 0 ||
+          i === values.length - 1 ||
+          (i % Math.ceil(values.length / (width < 500 ? 3 : 7)) === 0 &&
+            x(values.length - 1) - a > 55)
+        )
+          html +=
+            '<text x="' +
+            a +
+            '" y="202" text-anchor="middle">' +
+            short(points[i].date) +
+            "</text>";
+        if (v == null) continue;
+        if (i && values[i - 1] != null) {
+          const segment =
+            "M" + x(i - 1) + " " + y(values[i - 1]) + " L" + a + " " + b;
+          html +=
+            '<path fill="#e3f6f2" d="' +
+            segment +
+            " V178 H" +
+            x(i - 1) +
+            'Z"/><path stroke="#008979" stroke-width="2.6" d="' +
+            segment +
+            '"/>';
+        }
+        html += '<circle cx="' + a + '" cy="' + b + '" r="3" fill="#008979"/>';
+      }
+      svg.innerHTML = '<g font-size="11" fill="#59697c">' + html + "</g>";
+      const show = (i) => {
+        const p = points[i];
+        $("readout").textContent =
+          short(p.date) +
+          " · " +
+          (p.requests == null
+            ? "No report"
+            : fmt(p.requests) +
+              " requests · " +
+              fmt(p.errors) +
+              " failed · " +
+              pct(p.rate));
+      };
+      svg.onpointermove = (e) =>
+        show(
+          Math.max(
+            0,
+            Math.min(
+              points.length - 1,
+              Math.round(
+                ((e.clientX - svg.getBoundingClientRect().left - 52) / width) *
+                  (points.length - 1),
+              ),
+            ),
+          ),
+        );
+      show(points.length - 1);
+      for (const id of ["rate", "requests"]) {
+        $(id).classList.toggle("active", mode === id);
+        $(id).setAttribute("aria-pressed", mode === id);
+      }
+    }
+    for (const id of ["rate", "requests"])
+      $(id).onclick = () => {
+        mode = id;
+        chart();
+      };
+    window.onresize = chart;
+    async function init() {
+      const { rows, invalid, duplicates, conflicts } = await (
+        await fetch("/api/usage")
+      ).json();
+      $("source").textContent = "Daily usage · UTC";
+      $("quality").textContent =
+        "Data checks · " +
+        invalid +
+        " invalid, " +
+        duplicates +
+        " duplicate, " +
+        conflicts +
+        " conflicting rows excluded";
+      if (!rows.length) throw Error("No valid records.");
+      const names = [...new Set(rows.map((r) => r.service))].sort();
+      for (const name of names) $("service").add(new Option(name, name));
+      const first = rows[0].date,
+        last = rows.at(-1).date;
+      for (const id of ["from", "to"]) {
+        $(id).min = first;
+        $(id).max = last;
+      }
+      function choose(name) {
+        $("service").value = name;
+        $("search").value = "";
+        render();
+      }
+      function render() {
+        const start = $("from").value,
+          end = $("to").value,
+          filter = $("service").value;
+        const days = (Date.parse(end) - Date.parse(start)) / day + 1;
+        const list = filter ? [filter] : names;
+        const selected = rows.filter(
+          (r) =>
+            r.date >= start &&
+            r.date <= end &&
+            (!filter || filter === r.service),
+        );
+        $("report").hidden = true;
+        $("coverage").textContent =
+          short(first) +
+          " – " +
+          short(last) +
+          ", " +
+          last.slice(0, 4) +
+          " available";
+        $("error").textContent = "";
+        if (
+          !days ||
+          days < 1 ||
+          start < first ||
+          end > last ||
+          !selected.length
+        ) {
+          $("error").textContent =
+            selected.length === 0 && days > 0 && start >= first && end <= last
+              ? "No reports in this range."
+              : "Choose an ordered range within the available dates.";
+          return;
+        }
+        $("report").hidden = false;
+        $("coverage").textContent =
+          selected.length +
+          " of " +
+          days * list.length +
+          " service-days reported";
+        const t = totals(selected);
+        $("metrics").innerHTML = [
+          ["Total requests", fmt(t.requests)],
+          ["Failed requests", fmt(t.errors)],
+          ["Error rate", pct(t.rate)],
+        ]
+          .map(
+            ([k, v]) =>
+              "<div><small>" + k + "</small><strong>" + v + "</strong></div>",
+          )
+          .join("");
+        points = Array.from({ length: days }, (_, i) => {
+          const date = new Date(Date.parse(start) + i * day)
+            .toISOString()
+            .slice(0, 10);
+          const group = selected.filter((r) => r.date === date);
+          return { date, ...(group.length ? totals(group) : {}) };
+        });
+        chart();
+        const span = Math.min(7, Math.floor(days / 2));
+        const stats = list
+          .map((name) => {
+            const group = selected.filter((r) => r.service === name);
+            function windowRate(offset) {
+              if (!span) return null;
+              const chunk = group.filter(
+                (r) =>
+                  r.date >= points[days - offset - span].date &&
+                  r.date <= points[days - offset - 1].date,
+              );
+              return chunk.length === span ? totals(chunk).rate : null;
+            }
+            const recent = windowRate(0),
+              prev = windowRate(span);
+            return {
+              name,
+              ...totals(group),
+              count: group.length,
+              recent,
+              prev,
+              delta: recent == null || prev == null ? null : recent - prev,
+            };
+          })
+          .sort((a, b) => b.errors - a.errors);
+        const alert = $("alert"),
+          worst = stats.find((s) => s.delta >= 0.5);
+        alert.hidden = !worst;
+        function link(name) {
+          const button = document.createElement("button");
+          button.textContent = name;
+          button.onclick = () => choose(name);
+          return button;
+        }
+        if (worst)
+          alert.replaceChildren(
+            "Investigate ",
+            link(worst.name),
+            " — error rate rose from " +
+              pct(worst.prev) +
+              " to " +
+              pct(worst.recent) +
+              " over the last " +
+              span +
+              (span === 1 ? " day" : " days") +
+              " versus the previous " +
+              span +
+              ".",
+          );
+        const body = document.querySelector("tbody");
+        body.replaceChildren();
+        for (const s of stats.filter((s) =>
+          s.name.toLowerCase().includes($("search").value.trim().toLowerCase()),
+        )) {
+          const row = body.insertRow();
+          row.insertCell().append(link(s.name));
+          for (const v of [
+            s.count ? fmt(s.requests) : "—",
+            s.count ? fmt(s.errors) : "—",
+            pct(s.rate),
+            s.delta == null
+              ? "—"
+              : (s.delta > 0 ? "+" : "") + s.delta.toFixed(2) + " pp",
+            s.count + " / " + days,
+          ])
+            row.insertCell().textContent = v;
+          if (s.delta >= 0.5) row.cells[4].className = "bad";
+        }
+        $("note").textContent = !body.rows.length
+          ? "No matching services."
+          : span
+            ? "Rate change compares the last " +
+              span +
+              " days with the preceding " +
+              span +
+              " in percentage points. Incomplete windows show —."
+            : "Select at least two days to compare rates.";
+      }
+      $("reset").onclick = () => {
+        $("from").value = first;
+        $("to").value = last;
+        choose("");
+      };
+      for (const id of ["service", "from", "to", "search"])
+        $(id).oninput = () => {
+          if (id === "service") $("search").value = "";
+          render();
+        };
+      $("reset").click();
+    }
+    init().catch((e) => {
+      $("coverage").textContent = "";
+      $("error").textContent = "Usage unavailable. " + e.message;
+    });
+  </script>
+</html>
